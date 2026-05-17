@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: refresh-api-prod
+  labels:
+    app: refresh-api-prod
+  annotations:
+    description: "Развёртывание API ERP системы для автосервисов RefreshAuto PROD"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: refresh-api-prod
+  template:
+    metadata:
+      labels:
+        app: refresh-api-prod
+    spec:
+      containers:
+        - name: refresh-api-prod
+          image: refresh-api-prod:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"

@@ -1,0 +1,35 @@
+version: '3.8'
+ 
+services:
+  db:
+    image: mysql:latest
+    container_name: db
+    environment:
+      MYSQL_ROOT_PASSWORD: mauFJcuf5dhRMQrjj
+      MYSQL_DATABASE: refresh-auto
+      MYSQL_USER: refresh-auto
+      MYSQL_PASSWORD: mauFJcuf5dhRMQrjj
+    ports:
+      - "6033:3306"
+    networks:
+      - backend
+    volumes:
+      - dbdata:/var/lib/mysql
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: pma
+    links:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 1
+    restart: always
+    ports:
+      - 8081:80
+
+volumes:
+  dbdata:
+
+networks:
+  backend:

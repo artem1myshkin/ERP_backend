@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "jest.config.js",
+    "jest.setup.js",
+    "jest.ts-transformer.js"
+  ]
+}

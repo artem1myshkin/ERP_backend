@@ -1,0 +1,40 @@
+﻿module.exports = {
+  testEnvironment: 'node',
+  clearMocks: true,
+  setupFiles: ['<rootDir>/jest.setup.js'],
+  testMatch: ['**/tests/**/*.test.ts'],
+  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/tests/db/tenantDataSource.test.ts'],
+  transform: {
+    '^.+\\.ts$': ['ts-jest', {
+      tsconfig: '<rootDir>/tsconfig.json',
+      diagnostics: false,
+    }],
+  },
+  moduleFileExtensions: ['ts', 'js', 'json'],
+  coverageProvider: 'babel',
+  collectCoverageFrom: [
+    'src/main.ts',
+    'src/app.ts',
+    'src/app.module.ts',
+    'src/swagger.ts',
+    'src/common/logging/**/*.ts',
+    'src/common/middleware/**/*.ts',
+    'src/database/version-helpers.ts',
+    'src/modules/**/*.ts',
+    '!src/**/*.d.ts',
+    '!src/**/*.entity.ts',
+    '!src/database/main-data-source.ts',
+    '!src/database/tenant-data-source.ts',
+    '!src/database/init-data-sources.ts',
+    '!src/common/types/**',
+  ],
+  coveragePathIgnorePatterns: ['/node_modules/', '/dist/', '\\.d\\.ts$'],
+  coverageThreshold: {
+    global: {
+      branches: 84,
+      functions: 99,
+      lines: 99,
+      statements: 99,
+    },
+  },
+};
